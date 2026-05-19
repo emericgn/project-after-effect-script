@@ -1,53 +1,129 @@
 # Sous-titres pour Reel
 
-Ce dossier transforme la video `video input.TS.mp4` en video verticale style Instagram/TikTok, avec sous-titres animes et emojis.
+Ce dossier sert a transformer une video en video verticale style Instagram/TikTok, avec sous-titres animes et emojis.
 
-Il cree aussi un fichier pour After Effects, afin de pouvoir deplacer ou modifier chaque sous-titre et chaque emoji separement.
+Tu peux choisir quelle video utiliser en tapant son nom dans le Terminal.
 
-## Ce que tu obtiens
+## 1. Mettre la video dans ce dossier
 
-Apres avoir lance le script, les fichiers importants sont :
+Place ta video dans ce dossier, au meme endroit que :
 
-- `video input.TS.subtitled.mp4`  
-  La video finale avec les sous-titres et les emojis.
+```text
+make_reel_subtitles.py
+```
 
-- `video input.TS.reel_base.mp4`  
-  La video verticale propre, sans sous-titres.
+Exemple :
 
-- `reel_subtitles_after_effects.jsx`  
-  Le fichier a ouvrir dans After Effects pour creer un projet modifiable.
+```text
+ma_video.mp4
+```
 
-- `video input.TS.editable_subtitles.aep`  
-  Ce fichier est cree apres avoir lance le fichier JSX dans After Effects.
+## 2. Lancer le script avec le nom de la video
 
-## Creer la video avec sous-titres
+Dans le Terminal, lance :
 
-Ouvre le Terminal dans ce dossier, puis lance :
+```bash
+python3.12 make_reel_subtitles.py "ma_video.mp4"
+```
+
+Si le nom contient des espaces, garde bien les guillemets :
+
+```bash
+python3.12 make_reel_subtitles.py "ma video de test.mp4"
+```
+
+## 3. Recuperer la video finale
+
+Si tu lances :
+
+```bash
+python3.12 make_reel_subtitles.py "ma_video.mp4"
+```
+
+Le script cree :
+
+```text
+ma_video.subtitled.mp4
+```
+
+C'est la video finale avec les sous-titres et les emojis.
+
+## Utiliser la video par defaut
+
+Si tu ne tapes aucun nom, le script utilise automatiquement :
+
+```text
+video input.TS.mp4
+```
+
+Commande :
 
 ```bash
 python3.12 make_reel_subtitles.py
 ```
 
-Attends que le script soit termine. La video finale sera :
+La video finale sera :
 
 ```text
 video input.TS.subtitled.mp4
 ```
 
-Tu peux envoyer ou publier directement ce fichier.
+## Refaire la transcription
+
+Si tu veux forcer le script a reecouter la video et refaire les sous-titres :
+
+```bash
+python3.12 make_reel_subtitles.py "ma_video.mp4" --force-transcript
+```
+
+Tu peux aussi supprimer le fichier de transcription correspondant.
+
+Exemple :
+
+```text
+ma_video.transcript.json
+```
+
+Puis relancer le script.
+
+## Fichiers crees pour une video
+
+Pour une video appelee :
+
+```text
+ma_video.mp4
+```
+
+Le script cree ces fichiers :
+
+- `ma_video.subtitled.mp4`  
+  La video finale avec sous-titres.
+
+- `ma_video.reel_base.mp4`  
+  La video verticale propre, sans sous-titres.
+
+- `ma_video.reel_subtitles_after_effects.jsx`  
+  Le fichier a ouvrir dans After Effects pour creer un projet modifiable.
+
+- `ma_video.after_effects_caption_data.json`  
+  Les donnees de timing et de placement.
+
+- `ma_video.transcript.json`  
+  La transcription de la video.
 
 ## Creer le projet After Effects modifiable
 
 1. Ouvre After Effects.
 2. Va dans `File > Scripts > Run Script File...`
-3. Selectionne `reel_subtitles_after_effects.jsx`.
-4. Attends qu'After Effects cree le projet.
+3. Selectionne le fichier JSX cree par le script.
 
-Le projet sera sauvegarde ici :
+Exemple :
 
 ```text
-video input.TS.editable_subtitles.aep
+ma_video.reel_subtitles_after_effects.jsx
 ```
+
+After Effects va creer un projet avec des calques modifiables.
 
 ## Modifier dans After Effects
 
@@ -56,37 +132,22 @@ Dans le projet After Effects :
 - Pour deplacer un bloc de sous-titre complet, utilise les calques `Caption XX CONTROL - move this block`.
 - Pour deplacer un emoji, utilise les calques `Emoji XX CONTROL - move this sticker`.
 - Pour modifier un mot, selectionne son calque texte.
-- Les mots en jaune sont des calques separes, avec leur propre timing.
+- Les mots mis en avant sont des calques separes avec leur propre timing.
 - La video propre s'appelle `BASE VIDEO`.
-
-## Si les sous-titres sont faux
-
-Ouvre :
-
-```text
-transcript.json
-```
-
-Ce fichier contient les mots detectes et leur timing.
-
-Pour refaire completement la transcription :
-
-1. Supprime `transcript.json`.
-2. Relance :
-
-```bash
-python3.12 make_reel_subtitles.py
-```
 
 ## Si After Effects ne trouve pas la video
 
-Garde ces fichiers dans le meme dossier :
-
-- `video input.TS.reel_base.mp4`
-- `reel_subtitles_after_effects.jsx`
-- `after_effects_caption_data.json`
+Garde tous les fichiers crees dans le meme dossier que la video.
 
 Puis relance le fichier JSX depuis After Effects.
+
+## Aide rapide
+
+Pour afficher l'aide du script :
+
+```bash
+python3.12 make_reel_subtitles.py --help
+```
 
 ## Ne supprime pas ces fichiers
 
@@ -94,7 +155,6 @@ Sauf si tu sais exactement pourquoi, garde :
 
 - `.deps`
 - `make_reel_subtitles.py`
-- `transcript.json`
-- `video input.TS.mp4`
+- ta video d'origine
 
 Ils sont necessaires pour regenerer la video.

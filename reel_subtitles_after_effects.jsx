@@ -1,6 +1,6 @@
 #target aftereffects
 (function () {
-    var data = {"width": 1080, "height": 1920, "fps": 29.97002997002997, "duration": 10.68, "baseVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.reel_base.mp4", "sourceVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.mp4", "renderedVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.subtitled.mp4", "projectPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.editable_subtitles.aep", "fontName": "ArialRoundedMTBold", "emojiFontName": "AppleColorEmoji", "textFontSize": 76, "emojiFontSize": 170, "chunks": [{"index": 0, "start": 0.0, "end": 0.82, "emoji": "\ud83c\udf99\ufe0f", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [733, 280], "roundness": 38}, "words": [{"index": 0, "text": "OUI", "start": 0.0, "end": 0.12, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [308.5, 1298.0], "width": 142, "height": 56}, {"index": 1, "text": "EMERIC,", "start": 0.12, "end": 0.48, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [558.5, 1298.0], "width": 320, "height": 67}, {"index": 2, "text": "TU", "start": 0.5, "end": 0.62, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [790.0, 1298.0], "width": 105, "height": 56}, {"index": 3, "text": "DOIS", "start": 0.5, "end": 0.62, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [378.0, 1402.0], "width": 191, "height": 56}, {"index": 4, "text": "PARLER", "start": 0.58, "end": 0.82, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [645.0, 1402.0], "width": 305, "height": 56}]}, {"index": 1, "start": 0.82, "end": 1.32, "emoji": "\u2728", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [664, 280], "roundness": 38}, "words": [{"index": 5, "text": "UN", "start": 0.82, "end": 0.94, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [330.0, 1298.0], "width": 116, "height": 56}, {"index": 6, "text": "PEU", "start": 0.92, "end": 1.04, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [486.5, 1298.0], "width": 159, "height": 56}, {"index": 7, "text": "POUR", "start": 1.02, "end": 1.16, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [696.5, 1298.0], "width": 223, "height": 56}, {"index": 8, "text": "QUE", "start": 1.16, "end": 1.2799999999999998, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [475.0, 1402.0], "width": 169, "height": 61}, {"index": 9, "text": "\u00c7A", "start": 1.24, "end": 1.3599999999999999, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [634.0, 1402.0], "width": 111, "height": 71}]}, {"index": 2, "start": 1.32, "end": 3.14, "emoji": "\ud83d\udc4c", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [621, 280], "roundness": 38}, "words": [{"index": 10, "text": "SOUS-TITRE.", "start": 1.32, "end": 2.2, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [540.0, 1298.0], "width": 493, "height": 56}, {"index": 11, "text": "\u00c7A", "start": 2.22, "end": 2.62, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [447.5, 1402.0], "width": 111, "height": 71}, {"index": 12, "text": "VA", "start": 2.62, "end": 2.78, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [573.5, 1402.0], "width": 103, "height": 56}, {"index": 13, "text": "?", "start": 2.78, "end": 3.14, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [666.0, 1402.0], "width": 44, "height": 56}]}, {"index": 3, "start": 3.14, "end": 4.12, "emoji": "\ud83d\udccd", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [691, 280], "roundness": 38}, "words": [{"index": 14, "text": "TU", "start": 3.14, "end": 3.42, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [413.0, 1298.0], "width": 105, "height": 56}, {"index": 15, "text": "VIENS", "start": 3.42, "end": 3.56, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [602.0, 1298.0], "width": 235, "height": 56}, {"index": 16, "text": "SOUVENT", "start": 3.56, "end": 3.82, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [447.0, 1402.0], "width": 377, "height": 56}, {"index": 17, "text": "ICI", "start": 3.82, "end": 4.08, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [706.5, 1402.0], "width": 104, "height": 56}, {"index": 18, "text": "?", "start": 4.08, "end": 4.2, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [799.5, 1402.0], "width": 44, "height": 56}]}, {"index": 4, "start": 4.12, "end": 4.6, "emoji": "\ud83d\udc4c", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [392, 280], "roundness": 38}, "words": [{"index": 19, "text": "\u00c7A", "start": 4.12, "end": 4.24, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [467.0, 1298.0], "width": 111, "height": 71}, {"index": 20, "text": "VA,", "start": 4.12, "end": 4.24, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [605.0, 1298.0], "width": 127, "height": 67}, {"index": 21, "text": "OUAIS.", "start": 4.24, "end": 4.58, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [540.0, 1402.0], "width": 264, "height": 56}]}, {"index": 5, "start": 4.6, "end": 6.5, "emoji": "\ud83e\udd14", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [800, 280], "roundness": 38}, "words": [{"index": 22, "text": "EST-CE", "start": 4.6, "end": 4.76, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [384.0, 1298.0], "width": 277, "height": 56}, {"index": 23, "text": "QUE", "start": 4.76, "end": 4.88, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [626.0, 1298.0], "width": 169, "height": 61}, {"index": 24, "text": "TU", "start": 4.86, "end": 4.98, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [782.0, 1298.0], "width": 105, "height": 56}, {"index": 25, "text": "PR\u00c9F\u00c8RES", "start": 4.96, "end": 5.52, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [408.5, 1402.0], "width": 409, "height": 70}, {"index": 26, "text": "BOIRE", "start": 5.52, "end": 6.5, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [754.0, 1402.0], "width": 244, "height": 56}]}, {"index": 6, "start": 6.5, "end": 7.66, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [547, 280], "roundness": 38}, "words": [{"index": 27, "text": "UNE", "start": 6.5, "end": 6.74, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [413.5, 1298.0], "width": 166, "height": 56}, {"index": 28, "text": "BI\u00c8RE", "start": 6.74, "end": 6.98, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [632.5, 1298.0], "width": 234, "height": 70}, {"index": 29, "text": "VIDE", "start": 6.98, "end": 7.28, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [508.5, 1402.0], "width": 183, "height": 56}, {"index": 30, "text": "?", "start": 7.28, "end": 7.66, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [641.0, 1402.0], "width": 44, "height": 56}]}, {"index": 7, "start": 7.66, "end": 9.32, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [684, 280], "roundness": 38}, "words": [{"index": 31, "text": "BOIRE", "start": 7.66, "end": 8.36, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [447.5, 1298.0], "width": 244, "height": 56}, {"index": 32, "text": "UNE", "start": 8.36, "end": 8.58, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [671.5, 1298.0], "width": 166, "height": 56}, {"index": 33, "text": "BI\u00c8RE", "start": 8.58, "end": 8.82, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [379.0, 1402.0], "width": 234, "height": 70}, {"index": 34, "text": "PLEINE.", "start": 8.82, "end": 9.3, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [666.5, 1402.0], "width": 303, "height": 56}]}, {"index": 8, "start": 9.32, "end": 10.26, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [694, 280], "roundness": 38}, "words": [{"index": 35, "text": "OU", "start": 9.32, "end": 9.44, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [316.0, 1298.0], "width": 118, "height": 56}, {"index": 36, "text": "BOIRE", "start": 9.44, "end": 9.72, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [516.0, 1298.0], "width": 244, "height": 56}, {"index": 37, "text": "UNE", "start": 9.72, "end": 9.84, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [740.0, 1298.0], "width": 166, "height": 56}, {"index": 38, "text": "BI\u00c8RE", "start": 9.8, "end": 9.98, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [390.5, 1402.0], "width": 234, "height": 70}, {"index": 39, "text": "PLEINE", "start": 9.98, "end": 10.26, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [666.5, 1402.0], "width": 280, "height": 56}]}, {"index": 9, "start": 10.26, "end": 10.68, "emoji": "\u2728", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [172, 280], "roundness": 38}, "words": [{"index": 40, "text": "?", "start": 10.26, "end": 10.66, "chunkStart": 10.26, "chunkEnd": 10.68, "center": [540.0, 1298.0], "width": 44, "height": 56}]}]};
+    var data = {"width": 1080, "height": 1920, "fps": 29.97002997002997, "duration": 10.68, "baseVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.reel_base.mp4", "sourceVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.mp4", "renderedVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.subtitled.mp4", "projectPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.editable_subtitles.aep", "fontName": "Arial-Black", "highlightColor": [1, 0.592, 0.651], "stickerOutlineColor": [0.816, 1, 0.188], "emojiFontName": "AppleColorEmoji", "textFontSize": 45, "emojiFontSize": 155, "chunks": [{"index": 0, "start": 0.0, "end": 0.82, "emoji": "\ud83c\udf99\ufe0f", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [420, 116], "roundness": 0}, "words": [{"index": 0, "text": "OUI", "start": 0.0, "end": 0.12, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [390.0, 1268.0], "width": 92, "height": 34}, {"index": 1, "text": "AM\u00c9RIQUE,", "start": 0.12, "end": 0.48, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [593.5, 1268.0], "width": 285, "height": 51}, {"index": 2, "text": "TU", "start": 0.5, "end": 0.62, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [365.0, 1326.0], "width": 70, "height": 33}, {"index": 3, "text": "DOIS", "start": 0.5, "end": 0.62, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [476.5, 1326.0], "width": 123, "height": 34}, {"index": 4, "text": "PARLER", "start": 0.58, "end": 0.82, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [651.5, 1326.0], "width": 197, "height": 32}]}, {"index": 1, "start": 0.82, "end": 1.32, "emoji": "\u2728", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [350, 116], "roundness": 0}, "words": [{"index": 5, "text": "UN", "start": 0.82, "end": 0.94, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [402.5, 1268.0], "width": 75, "height": 33}, {"index": 6, "text": "PEU", "start": 0.92, "end": 1.04, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [506.0, 1268.0], "width": 102, "height": 33}, {"index": 7, "text": "POUR", "start": 1.02, "end": 1.16, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [643.5, 1268.0], "width": 143, "height": 34}, {"index": 8, "text": "QUE", "start": 1.16, "end": 1.2799999999999998, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [497.0, 1326.0], "width": 107, "height": 37}, {"index": 9, "text": "\u00c7A", "start": 1.24, "end": 1.3599999999999999, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [601.0, 1326.0], "width": 71, "height": 42}]}, {"index": 2, "start": 1.32, "end": 3.14, "emoji": "\ud83d\udc4c", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [320, 116], "roundness": 0}, "words": [{"index": 10, "text": "SOUS-TITRE.", "start": 1.32, "end": 2.2, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [540.0, 1268.0], "width": 320, "height": 34}, {"index": 11, "text": "\u00c7A", "start": 2.22, "end": 2.62, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [477.5, 1326.0], "width": 71, "height": 42}, {"index": 12, "text": "VA", "start": 2.62, "end": 2.78, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [562.0, 1326.0], "width": 68, "height": 32}, {"index": 13, "text": "?", "start": 2.78, "end": 3.14, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [624.5, 1326.0], "width": 27, "height": 33}]}, {"index": 3, "start": 3.14, "end": 4.12, "emoji": "\ud83d\udccd", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [372, 116], "roundness": 0}, "words": [{"index": 14, "text": "TU", "start": 3.14, "end": 3.42, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [455.0, 1268.0], "width": 70, "height": 33}, {"index": 15, "text": "VIENS", "start": 3.42, "end": 3.56, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [582.5, 1268.0], "width": 155, "height": 34}, {"index": 16, "text": "SOUVENT", "start": 3.56, "end": 3.82, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [476.5, 1326.0], "width": 245, "height": 34}, {"index": 17, "text": "ICI", "start": 3.82, "end": 4.08, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [649.0, 1326.0], "width": 70, "height": 34}, {"index": 18, "text": "?", "start": 4.08, "end": 4.2, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [712.5, 1326.0], "width": 27, "height": 33}]}, {"index": 4, "start": 4.12, "end": 4.6, "emoji": "\ud83d\udc4c", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [173, 116], "roundness": 0}, "words": [{"index": 19, "text": "\u00c7A", "start": 4.12, "end": 4.24, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [491.5, 1268.0], "width": 71, "height": 42}, {"index": 20, "text": "VA,", "start": 4.12, "end": 4.24, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [583.0, 1268.0], "width": 82, "height": 42}, {"index": 21, "text": "OUAIS.", "start": 4.24, "end": 4.58, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [540.0, 1326.0], "width": 173, "height": 34}]}, {"index": 5, "start": 4.6, "end": 6.5, "emoji": "\ud83e\udd14", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [436, 116], "roundness": 0}, "words": [{"index": 22, "text": "EST-CE", "start": 4.6, "end": 4.76, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [436.5, 1268.0], "width": 177, "height": 34}, {"index": 23, "text": "QUE", "start": 4.76, "end": 4.88, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [593.5, 1268.0], "width": 107, "height": 37}, {"index": 24, "text": "TU", "start": 4.86, "end": 4.98, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [697.0, 1268.0], "width": 70, "height": 33}, {"index": 25, "text": "PR\u00c9F\u00c8RES", "start": 4.96, "end": 5.52, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [453.5, 1326.0], "width": 263, "height": 42}, {"index": 26, "text": "BOIRE", "start": 5.52, "end": 6.5, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [679.0, 1326.0], "width": 158, "height": 34}]}, {"index": 6, "start": 6.5, "end": 7.66, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [275, 116], "roundness": 0}, "words": [{"index": 27, "text": "UNE", "start": 6.5, "end": 6.74, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [456.0, 1268.0], "width": 107, "height": 33}, {"index": 28, "text": "BI\u00c8RE", "start": 6.74, "end": 6.98, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [601.0, 1268.0], "width": 153, "height": 41}, {"index": 29, "text": "VIDE", "start": 6.98, "end": 7.28, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [519.0, 1326.0], "width": 120, "height": 32}, {"index": 30, "text": "?", "start": 7.28, "end": 7.66, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [607.5, 1326.0], "width": 27, "height": 33}]}, {"index": 7, "start": 7.66, "end": 9.32, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [366, 116], "roundness": 0}, "words": [{"index": 31, "text": "BOIRE", "start": 7.66, "end": 8.36, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [479.0, 1268.0], "width": 158, "height": 34}, {"index": 32, "text": "UNE", "start": 8.36, "end": 8.58, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [626.5, 1268.0], "width": 107, "height": 33}, {"index": 33, "text": "BI\u00c8RE", "start": 8.58, "end": 8.82, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [433.5, 1326.0], "width": 153, "height": 41}, {"index": 34, "text": "PLEINE.", "start": 8.82, "end": 9.3, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [624.0, 1326.0], "width": 198, "height": 32}]}, {"index": 8, "start": 9.32, "end": 10.26, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [370, 116], "roundness": 0}, "words": [{"index": 35, "text": "OU", "start": 9.32, "end": 9.44, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [392.5, 1268.0], "width": 75, "height": 34}, {"index": 36, "text": "BOIRE", "start": 9.44, "end": 9.72, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [524.0, 1268.0], "width": 158, "height": 34}, {"index": 37, "text": "UNE", "start": 9.72, "end": 9.84, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [671.5, 1268.0], "width": 107, "height": 33}, {"index": 38, "text": "BI\u00c8RE", "start": 9.8, "end": 9.98, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [441.0, 1326.0], "width": 153, "height": 41}, {"index": 39, "text": "PLEINE", "start": 9.98, "end": 10.26, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [624.0, 1326.0], "width": 183, "height": 32}]}, {"index": 9, "start": 10.26, "end": 10.68, "emoji": "\u2728", "emojiCenter": [540.0, 825.6], "box": {"center": [540.0, 1288], "size": [27, 58], "roundness": 0}, "words": [{"index": 40, "text": "?", "start": 10.26, "end": 10.66, "chunkStart": 10.26, "chunkEnd": 10.68, "center": [540.0, 1297.0], "width": 27, "height": 33}]}]};
 
     function importFootage(path) {
         var file = File(path);
@@ -17,7 +17,7 @@
         doc.fontSize = size;
         doc.applyFill = true;
         doc.fillColor = color;
-        doc.applyStroke = true;
+        doc.applyStroke = strokeWidth > 0;
         doc.strokeColor = [0, 0, 0];
         doc.strokeWidth = strokeWidth;
         doc.justification = ParagraphJustification.CENTER_JUSTIFY;
@@ -57,6 +57,12 @@
         stroke.property("ADBE Vector Stroke Width").setValue(2);
         layer.property("Transform").property("Position").setValue(center);
         return layer;
+    }
+
+    function addShadowText(comp, name, value, size, position, inPoint, outPoint, fontName) {
+        var shadow = addText(comp, name + " shadow", value, size, [0, 0, 0], [position[0] + 2, position[1] + 3], inPoint, outPoint, fontName, 0);
+        shadow.property("Transform").property("Opacity").setValue(35);
+        return shadow;
     }
 
     function parentPreserve(layer, parentLayer) {
@@ -110,22 +116,21 @@
         captionCtrl.outPoint = chunk.end;
         captionCtrl.property("Transform").property("Position").setValue(chunk.box.center);
 
-        var box = addRoundedBox(
-            comp,
-            "Caption " + label + " background",
-            chunk.box.center,
-            chunk.box.size,
-            chunk.box.roundness,
-            chunk.start,
-            chunk.end,
-            [0, 0, 0],
-            60
-        );
-        parentPreserve(box, captionCtrl);
-
         for (var w = 0; w < chunk.words.length; w++) {
             var word = chunk.words[w];
             var wordLabel = ("0" + (w + 1)).slice(-2);
+            var shadow = addShadowText(
+                comp,
+                "Caption " + label + " word " + wordLabel + " - " + word.text,
+                word.text,
+                data.textFontSize,
+                word.center,
+                chunk.start,
+                chunk.end,
+                data.fontName
+            );
+            parentPreserve(shadow, captionCtrl);
+
             var baseWord = addText(
                 comp,
                 "Caption " + label + " word " + wordLabel + " white - " + word.text,
@@ -136,21 +141,34 @@
                 chunk.start,
                 chunk.end,
                 data.fontName,
-                8
+                1
             );
             parentPreserve(baseWord, captionCtrl);
+
+            var pill = addRoundedBox(
+                comp,
+                "Caption " + label + " word " + wordLabel + " pink pill - " + word.text,
+                word.center,
+                [word.width + 26, word.height + 12],
+                8,
+                word.start,
+                word.end,
+                data.highlightColor,
+                100
+            );
+            parentPreserve(pill, captionCtrl);
 
             var highlight = addText(
                 comp,
                 "Caption " + label + " word " + wordLabel + " HIGHLIGHT - " + word.text,
                 word.text,
                 data.textFontSize,
-                [1, 0.86, 0.05],
+                [1, 1, 1],
                 word.center,
                 word.start,
                 word.end,
                 data.fontName,
-                8
+                1
             );
             parentPreserve(highlight, captionCtrl);
         }
@@ -161,19 +179,20 @@
         emojiCtrl.outPoint = chunk.end;
         emojiCtrl.property("Transform").property("Position").setValue(chunk.emojiCenter);
 
-        var sticker = addRoundedBox(
+        var emojiOutline = addText(
             comp,
-            "Emoji " + label + " white sticker",
+            "Emoji " + label + " lime outline " + chunk.emoji,
+            chunk.emoji,
+            data.emojiFontSize,
+            data.stickerOutlineColor,
             chunk.emojiCenter,
-            [250, 250],
-            80,
             chunk.start,
             chunk.end,
-            [1, 1, 1],
-            92
+            data.emojiFontName,
+            20
         );
-        animateEmojiLayer(sticker, chunk.start, chunk.end, chunk.emojiCenter, c % 5);
-        parentPreserve(sticker, emojiCtrl);
+        animateEmojiLayer(emojiOutline, chunk.start, chunk.end, chunk.emojiCenter, c % 5);
+        parentPreserve(emojiOutline, emojiCtrl);
 
         var emoji = addText(
             comp,

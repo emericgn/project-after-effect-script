@@ -7,10 +7,20 @@
   "sourceVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.mp4",
   "renderedVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.subtitled.mp4",
   "projectPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.editable_subtitles.aep",
-  "fontName": "ArialRoundedMTBold",
+  "fontName": "Arial-Black",
+  "highlightColor": [
+    1,
+    0.592,
+    0.651
+  ],
+  "stickerOutlineColor": [
+    0.816,
+    1,
+    0.188
+  ],
   "emojiFontName": "AppleColorEmoji",
-  "textFontSize": 76,
-  "emojiFontSize": 170,
+  "textFontSize": 45,
+  "emojiFontSize": 155,
   "chunks": [
     {
       "index": 0,
@@ -19,18 +29,18 @@
       "emoji": "🎙️",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          733,
-          280
+          420,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -41,25 +51,25 @@
           "chunkStart": 0.0,
           "chunkEnd": 0.82,
           "center": [
-            308.5,
-            1298.0
+            390.0,
+            1268.0
           ],
-          "width": 142,
-          "height": 56
+          "width": 92,
+          "height": 34
         },
         {
           "index": 1,
-          "text": "EMERIC,",
+          "text": "AMÉRIQUE,",
           "start": 0.12,
           "end": 0.48,
           "chunkStart": 0.0,
           "chunkEnd": 0.82,
           "center": [
-            558.5,
-            1298.0
+            593.5,
+            1268.0
           ],
-          "width": 320,
-          "height": 67
+          "width": 285,
+          "height": 51
         },
         {
           "index": 2,
@@ -69,11 +79,11 @@
           "chunkStart": 0.0,
           "chunkEnd": 0.82,
           "center": [
-            790.0,
-            1298.0
+            365.0,
+            1326.0
           ],
-          "width": 105,
-          "height": 56
+          "width": 70,
+          "height": 33
         },
         {
           "index": 3,
@@ -83,11 +93,11 @@
           "chunkStart": 0.0,
           "chunkEnd": 0.82,
           "center": [
-            378.0,
-            1402.0
+            476.5,
+            1326.0
           ],
-          "width": 191,
-          "height": 56
+          "width": 123,
+          "height": 34
         },
         {
           "index": 4,
@@ -97,11 +107,11 @@
           "chunkStart": 0.0,
           "chunkEnd": 0.82,
           "center": [
-            645.0,
-            1402.0
+            651.5,
+            1326.0
           ],
-          "width": 305,
-          "height": 56
+          "width": 197,
+          "height": 32
         }
       ]
     },
@@ -112,18 +122,18 @@
       "emoji": "✨",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          664,
-          280
+          350,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -134,11 +144,11 @@
           "chunkStart": 0.82,
           "chunkEnd": 1.32,
           "center": [
-            330.0,
-            1298.0
+            402.5,
+            1268.0
           ],
-          "width": 116,
-          "height": 56
+          "width": 75,
+          "height": 33
         },
         {
           "index": 6,
@@ -148,11 +158,11 @@
           "chunkStart": 0.82,
           "chunkEnd": 1.32,
           "center": [
-            486.5,
-            1298.0
+            506.0,
+            1268.0
           ],
-          "width": 159,
-          "height": 56
+          "width": 102,
+          "height": 33
         },
         {
           "index": 7,
@@ -162,11 +172,11 @@
           "chunkStart": 0.82,
           "chunkEnd": 1.32,
           "center": [
-            696.5,
-            1298.0
+            643.5,
+            1268.0
           ],
-          "width": 223,
-          "height": 56
+          "width": 143,
+          "height": 34
         },
         {
           "index": 8,
@@ -176,11 +186,11 @@
           "chunkStart": 0.82,
           "chunkEnd": 1.32,
           "center": [
-            475.0,
-            1402.0
+            497.0,
+            1326.0
           ],
-          "width": 169,
-          "height": 61
+          "width": 107,
+          "height": 37
         },
         {
           "index": 9,
@@ -190,11 +200,11 @@
           "chunkStart": 0.82,
           "chunkEnd": 1.32,
           "center": [
-            634.0,
-            1402.0
+            601.0,
+            1326.0
           ],
-          "width": 111,
-          "height": 71
+          "width": 71,
+          "height": 42
         }
       ]
     },
@@ -205,18 +215,18 @@
       "emoji": "👌",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          621,
-          280
+          320,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -228,10 +238,10 @@
           "chunkEnd": 3.14,
           "center": [
             540.0,
-            1298.0
+            1268.0
           ],
-          "width": 493,
-          "height": 56
+          "width": 320,
+          "height": 34
         },
         {
           "index": 11,
@@ -241,11 +251,11 @@
           "chunkStart": 1.32,
           "chunkEnd": 3.14,
           "center": [
-            447.5,
-            1402.0
+            477.5,
+            1326.0
           ],
-          "width": 111,
-          "height": 71
+          "width": 71,
+          "height": 42
         },
         {
           "index": 12,
@@ -255,11 +265,11 @@
           "chunkStart": 1.32,
           "chunkEnd": 3.14,
           "center": [
-            573.5,
-            1402.0
+            562.0,
+            1326.0
           ],
-          "width": 103,
-          "height": 56
+          "width": 68,
+          "height": 32
         },
         {
           "index": 13,
@@ -269,11 +279,11 @@
           "chunkStart": 1.32,
           "chunkEnd": 3.14,
           "center": [
-            666.0,
-            1402.0
+            624.5,
+            1326.0
           ],
-          "width": 44,
-          "height": 56
+          "width": 27,
+          "height": 33
         }
       ]
     },
@@ -284,18 +294,18 @@
       "emoji": "📍",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          691,
-          280
+          372,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -306,11 +316,11 @@
           "chunkStart": 3.14,
           "chunkEnd": 4.12,
           "center": [
-            413.0,
-            1298.0
+            455.0,
+            1268.0
           ],
-          "width": 105,
-          "height": 56
+          "width": 70,
+          "height": 33
         },
         {
           "index": 15,
@@ -320,11 +330,11 @@
           "chunkStart": 3.14,
           "chunkEnd": 4.12,
           "center": [
-            602.0,
-            1298.0
+            582.5,
+            1268.0
           ],
-          "width": 235,
-          "height": 56
+          "width": 155,
+          "height": 34
         },
         {
           "index": 16,
@@ -334,11 +344,11 @@
           "chunkStart": 3.14,
           "chunkEnd": 4.12,
           "center": [
-            447.0,
-            1402.0
+            476.5,
+            1326.0
           ],
-          "width": 377,
-          "height": 56
+          "width": 245,
+          "height": 34
         },
         {
           "index": 17,
@@ -348,11 +358,11 @@
           "chunkStart": 3.14,
           "chunkEnd": 4.12,
           "center": [
-            706.5,
-            1402.0
+            649.0,
+            1326.0
           ],
-          "width": 104,
-          "height": 56
+          "width": 70,
+          "height": 34
         },
         {
           "index": 18,
@@ -362,11 +372,11 @@
           "chunkStart": 3.14,
           "chunkEnd": 4.12,
           "center": [
-            799.5,
-            1402.0
+            712.5,
+            1326.0
           ],
-          "width": 44,
-          "height": 56
+          "width": 27,
+          "height": 33
         }
       ]
     },
@@ -377,18 +387,18 @@
       "emoji": "👌",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          392,
-          280
+          173,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -399,11 +409,11 @@
           "chunkStart": 4.12,
           "chunkEnd": 4.6,
           "center": [
-            467.0,
-            1298.0
+            491.5,
+            1268.0
           ],
-          "width": 111,
-          "height": 71
+          "width": 71,
+          "height": 42
         },
         {
           "index": 20,
@@ -413,11 +423,11 @@
           "chunkStart": 4.12,
           "chunkEnd": 4.6,
           "center": [
-            605.0,
-            1298.0
+            583.0,
+            1268.0
           ],
-          "width": 127,
-          "height": 67
+          "width": 82,
+          "height": 42
         },
         {
           "index": 21,
@@ -428,10 +438,10 @@
           "chunkEnd": 4.6,
           "center": [
             540.0,
-            1402.0
+            1326.0
           ],
-          "width": 264,
-          "height": 56
+          "width": 173,
+          "height": 34
         }
       ]
     },
@@ -442,18 +452,18 @@
       "emoji": "🤔",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          800,
-          280
+          436,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -464,11 +474,11 @@
           "chunkStart": 4.6,
           "chunkEnd": 6.5,
           "center": [
-            384.0,
-            1298.0
+            436.5,
+            1268.0
           ],
-          "width": 277,
-          "height": 56
+          "width": 177,
+          "height": 34
         },
         {
           "index": 23,
@@ -478,11 +488,11 @@
           "chunkStart": 4.6,
           "chunkEnd": 6.5,
           "center": [
-            626.0,
-            1298.0
+            593.5,
+            1268.0
           ],
-          "width": 169,
-          "height": 61
+          "width": 107,
+          "height": 37
         },
         {
           "index": 24,
@@ -492,11 +502,11 @@
           "chunkStart": 4.6,
           "chunkEnd": 6.5,
           "center": [
-            782.0,
-            1298.0
+            697.0,
+            1268.0
           ],
-          "width": 105,
-          "height": 56
+          "width": 70,
+          "height": 33
         },
         {
           "index": 25,
@@ -506,11 +516,11 @@
           "chunkStart": 4.6,
           "chunkEnd": 6.5,
           "center": [
-            408.5,
-            1402.0
+            453.5,
+            1326.0
           ],
-          "width": 409,
-          "height": 70
+          "width": 263,
+          "height": 42
         },
         {
           "index": 26,
@@ -520,11 +530,11 @@
           "chunkStart": 4.6,
           "chunkEnd": 6.5,
           "center": [
-            754.0,
-            1402.0
+            679.0,
+            1326.0
           ],
-          "width": 244,
-          "height": 56
+          "width": 158,
+          "height": 34
         }
       ]
     },
@@ -535,18 +545,18 @@
       "emoji": "🍺",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          547,
-          280
+          275,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -557,11 +567,11 @@
           "chunkStart": 6.5,
           "chunkEnd": 7.66,
           "center": [
-            413.5,
-            1298.0
+            456.0,
+            1268.0
           ],
-          "width": 166,
-          "height": 56
+          "width": 107,
+          "height": 33
         },
         {
           "index": 28,
@@ -571,11 +581,11 @@
           "chunkStart": 6.5,
           "chunkEnd": 7.66,
           "center": [
-            632.5,
-            1298.0
+            601.0,
+            1268.0
           ],
-          "width": 234,
-          "height": 70
+          "width": 153,
+          "height": 41
         },
         {
           "index": 29,
@@ -585,11 +595,11 @@
           "chunkStart": 6.5,
           "chunkEnd": 7.66,
           "center": [
-            508.5,
-            1402.0
+            519.0,
+            1326.0
           ],
-          "width": 183,
-          "height": 56
+          "width": 120,
+          "height": 32
         },
         {
           "index": 30,
@@ -599,11 +609,11 @@
           "chunkStart": 6.5,
           "chunkEnd": 7.66,
           "center": [
-            641.0,
-            1402.0
+            607.5,
+            1326.0
           ],
-          "width": 44,
-          "height": 56
+          "width": 27,
+          "height": 33
         }
       ]
     },
@@ -614,18 +624,18 @@
       "emoji": "🍺",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          684,
-          280
+          366,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -636,11 +646,11 @@
           "chunkStart": 7.66,
           "chunkEnd": 9.32,
           "center": [
-            447.5,
-            1298.0
+            479.0,
+            1268.0
           ],
-          "width": 244,
-          "height": 56
+          "width": 158,
+          "height": 34
         },
         {
           "index": 32,
@@ -650,11 +660,11 @@
           "chunkStart": 7.66,
           "chunkEnd": 9.32,
           "center": [
-            671.5,
-            1298.0
+            626.5,
+            1268.0
           ],
-          "width": 166,
-          "height": 56
+          "width": 107,
+          "height": 33
         },
         {
           "index": 33,
@@ -664,11 +674,11 @@
           "chunkStart": 7.66,
           "chunkEnd": 9.32,
           "center": [
-            379.0,
-            1402.0
+            433.5,
+            1326.0
           ],
-          "width": 234,
-          "height": 70
+          "width": 153,
+          "height": 41
         },
         {
           "index": 34,
@@ -678,11 +688,11 @@
           "chunkStart": 7.66,
           "chunkEnd": 9.32,
           "center": [
-            666.5,
-            1402.0
+            624.0,
+            1326.0
           ],
-          "width": 303,
-          "height": 56
+          "width": 198,
+          "height": 32
         }
       ]
     },
@@ -693,18 +703,18 @@
       "emoji": "🍺",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          694,
-          280
+          370,
+          116
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -715,11 +725,11 @@
           "chunkStart": 9.32,
           "chunkEnd": 10.26,
           "center": [
-            316.0,
-            1298.0
+            392.5,
+            1268.0
           ],
-          "width": 118,
-          "height": 56
+          "width": 75,
+          "height": 34
         },
         {
           "index": 36,
@@ -729,11 +739,11 @@
           "chunkStart": 9.32,
           "chunkEnd": 10.26,
           "center": [
-            516.0,
-            1298.0
+            524.0,
+            1268.0
           ],
-          "width": 244,
-          "height": 56
+          "width": 158,
+          "height": 34
         },
         {
           "index": 37,
@@ -743,11 +753,11 @@
           "chunkStart": 9.32,
           "chunkEnd": 10.26,
           "center": [
-            740.0,
-            1298.0
+            671.5,
+            1268.0
           ],
-          "width": 166,
-          "height": 56
+          "width": 107,
+          "height": 33
         },
         {
           "index": 38,
@@ -757,11 +767,11 @@
           "chunkStart": 9.32,
           "chunkEnd": 10.26,
           "center": [
-            390.5,
-            1402.0
+            441.0,
+            1326.0
           ],
-          "width": 234,
-          "height": 70
+          "width": 153,
+          "height": 41
         },
         {
           "index": 39,
@@ -771,11 +781,11 @@
           "chunkStart": 9.32,
           "chunkEnd": 10.26,
           "center": [
-            666.5,
-            1402.0
+            624.0,
+            1326.0
           ],
-          "width": 280,
-          "height": 56
+          "width": 183,
+          "height": 32
         }
       ]
     },
@@ -786,18 +796,18 @@
       "emoji": "✨",
       "emojiCenter": [
         540.0,
-        902.4
+        825.6
       ],
       "box": {
         "center": [
           540.0,
-          1352.0
+          1288
         ],
         "size": [
-          172,
-          280
+          27,
+          58
         ],
-        "roundness": 38
+        "roundness": 0
       },
       "words": [
         {
@@ -809,10 +819,10 @@
           "chunkEnd": 10.68,
           "center": [
             540.0,
-            1298.0
+            1297.0
           ],
-          "width": 44,
-          "height": 56
+          "width": 27,
+          "height": 33
         }
       ]
     }

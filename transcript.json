@@ -2,8 +2,13 @@
   "model": "large-v3-turbo",
   "language": "fr",
   "language_probability": 1,
+  "source": {
+    "path": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.mp4",
+    "size": 27598602,
+    "mtime": 1779218157
+  },
   "duration": 10.6666875,
-  "text": "Oui Emeric, tu dois parler un peu pour que ça sous-titre. Ça va ? Tu viens souvent ici ? Ça va, ouais. Est-ce que tu préfères boire une bière vide ? Boire une bière pleine. Ou boire une bière pleine ?",
+  "text": "Oui Amérique, tu dois parler un peu pour que ça sous-titre. Ça va ? Tu viens souvent ici ? Ça va, ouais. Est-ce que tu préfères boire une bière vide ? Boire une bière pleine. Ou boire une bière pleine ?",
   "words": [
     {
       "word": "Oui",
@@ -12,7 +17,7 @@
       "probability": 0.10787689685821533
     },
     {
-      "word": "Emeric,",
+      "word": "Amérique,",
       "start": 0.12,
       "end": 0.38,
       "probability": 0.766982913017273
