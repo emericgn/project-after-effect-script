@@ -1,0 +1,198 @@
+#target aftereffects
+(function () {
+    var data = {"width": 1080, "height": 1920, "fps": 29.97002997002997, "duration": 10.68, "baseVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.reel_base.mp4", "sourceVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.mp4", "renderedVideoPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.subtitled.mp4", "projectPath": "/Users/emericota/Documents/PROJECTS/project after effect script/video input.TS.editable_subtitles.aep", "fontName": "ArialRoundedMTBold", "emojiFontName": "AppleColorEmoji", "textFontSize": 76, "emojiFontSize": 170, "chunks": [{"index": 0, "start": 0.0, "end": 0.82, "emoji": "\ud83c\udf99\ufe0f", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [733, 280], "roundness": 38}, "words": [{"index": 0, "text": "OUI", "start": 0.0, "end": 0.12, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [308.5, 1298.0], "width": 142, "height": 56}, {"index": 1, "text": "EMERIC,", "start": 0.12, "end": 0.48, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [558.5, 1298.0], "width": 320, "height": 67}, {"index": 2, "text": "TU", "start": 0.5, "end": 0.62, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [790.0, 1298.0], "width": 105, "height": 56}, {"index": 3, "text": "DOIS", "start": 0.5, "end": 0.62, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [378.0, 1402.0], "width": 191, "height": 56}, {"index": 4, "text": "PARLER", "start": 0.58, "end": 0.82, "chunkStart": 0.0, "chunkEnd": 0.82, "center": [645.0, 1402.0], "width": 305, "height": 56}]}, {"index": 1, "start": 0.82, "end": 1.32, "emoji": "\u2728", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [664, 280], "roundness": 38}, "words": [{"index": 5, "text": "UN", "start": 0.82, "end": 0.94, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [330.0, 1298.0], "width": 116, "height": 56}, {"index": 6, "text": "PEU", "start": 0.92, "end": 1.04, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [486.5, 1298.0], "width": 159, "height": 56}, {"index": 7, "text": "POUR", "start": 1.02, "end": 1.16, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [696.5, 1298.0], "width": 223, "height": 56}, {"index": 8, "text": "QUE", "start": 1.16, "end": 1.2799999999999998, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [475.0, 1402.0], "width": 169, "height": 61}, {"index": 9, "text": "\u00c7A", "start": 1.24, "end": 1.3599999999999999, "chunkStart": 0.82, "chunkEnd": 1.32, "center": [634.0, 1402.0], "width": 111, "height": 71}]}, {"index": 2, "start": 1.32, "end": 3.14, "emoji": "\ud83d\udc4c", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [621, 280], "roundness": 38}, "words": [{"index": 10, "text": "SOUS-TITRE.", "start": 1.32, "end": 2.2, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [540.0, 1298.0], "width": 493, "height": 56}, {"index": 11, "text": "\u00c7A", "start": 2.22, "end": 2.62, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [447.5, 1402.0], "width": 111, "height": 71}, {"index": 12, "text": "VA", "start": 2.62, "end": 2.78, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [573.5, 1402.0], "width": 103, "height": 56}, {"index": 13, "text": "?", "start": 2.78, "end": 3.14, "chunkStart": 1.32, "chunkEnd": 3.14, "center": [666.0, 1402.0], "width": 44, "height": 56}]}, {"index": 3, "start": 3.14, "end": 4.12, "emoji": "\ud83d\udccd", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [691, 280], "roundness": 38}, "words": [{"index": 14, "text": "TU", "start": 3.14, "end": 3.42, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [413.0, 1298.0], "width": 105, "height": 56}, {"index": 15, "text": "VIENS", "start": 3.42, "end": 3.56, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [602.0, 1298.0], "width": 235, "height": 56}, {"index": 16, "text": "SOUVENT", "start": 3.56, "end": 3.82, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [447.0, 1402.0], "width": 377, "height": 56}, {"index": 17, "text": "ICI", "start": 3.82, "end": 4.08, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [706.5, 1402.0], "width": 104, "height": 56}, {"index": 18, "text": "?", "start": 4.08, "end": 4.2, "chunkStart": 3.14, "chunkEnd": 4.12, "center": [799.5, 1402.0], "width": 44, "height": 56}]}, {"index": 4, "start": 4.12, "end": 4.6, "emoji": "\ud83d\udc4c", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [392, 280], "roundness": 38}, "words": [{"index": 19, "text": "\u00c7A", "start": 4.12, "end": 4.24, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [467.0, 1298.0], "width": 111, "height": 71}, {"index": 20, "text": "VA,", "start": 4.12, "end": 4.24, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [605.0, 1298.0], "width": 127, "height": 67}, {"index": 21, "text": "OUAIS.", "start": 4.24, "end": 4.58, "chunkStart": 4.12, "chunkEnd": 4.6, "center": [540.0, 1402.0], "width": 264, "height": 56}]}, {"index": 5, "start": 4.6, "end": 6.5, "emoji": "\ud83e\udd14", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [800, 280], "roundness": 38}, "words": [{"index": 22, "text": "EST-CE", "start": 4.6, "end": 4.76, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [384.0, 1298.0], "width": 277, "height": 56}, {"index": 23, "text": "QUE", "start": 4.76, "end": 4.88, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [626.0, 1298.0], "width": 169, "height": 61}, {"index": 24, "text": "TU", "start": 4.86, "end": 4.98, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [782.0, 1298.0], "width": 105, "height": 56}, {"index": 25, "text": "PR\u00c9F\u00c8RES", "start": 4.96, "end": 5.52, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [408.5, 1402.0], "width": 409, "height": 70}, {"index": 26, "text": "BOIRE", "start": 5.52, "end": 6.5, "chunkStart": 4.6, "chunkEnd": 6.5, "center": [754.0, 1402.0], "width": 244, "height": 56}]}, {"index": 6, "start": 6.5, "end": 7.66, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [547, 280], "roundness": 38}, "words": [{"index": 27, "text": "UNE", "start": 6.5, "end": 6.74, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [413.5, 1298.0], "width": 166, "height": 56}, {"index": 28, "text": "BI\u00c8RE", "start": 6.74, "end": 6.98, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [632.5, 1298.0], "width": 234, "height": 70}, {"index": 29, "text": "VIDE", "start": 6.98, "end": 7.28, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [508.5, 1402.0], "width": 183, "height": 56}, {"index": 30, "text": "?", "start": 7.28, "end": 7.66, "chunkStart": 6.5, "chunkEnd": 7.66, "center": [641.0, 1402.0], "width": 44, "height": 56}]}, {"index": 7, "start": 7.66, "end": 9.32, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [684, 280], "roundness": 38}, "words": [{"index": 31, "text": "BOIRE", "start": 7.66, "end": 8.36, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [447.5, 1298.0], "width": 244, "height": 56}, {"index": 32, "text": "UNE", "start": 8.36, "end": 8.58, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [671.5, 1298.0], "width": 166, "height": 56}, {"index": 33, "text": "BI\u00c8RE", "start": 8.58, "end": 8.82, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [379.0, 1402.0], "width": 234, "height": 70}, {"index": 34, "text": "PLEINE.", "start": 8.82, "end": 9.3, "chunkStart": 7.66, "chunkEnd": 9.32, "center": [666.5, 1402.0], "width": 303, "height": 56}]}, {"index": 8, "start": 9.32, "end": 10.26, "emoji": "\ud83c\udf7a", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [694, 280], "roundness": 38}, "words": [{"index": 35, "text": "OU", "start": 9.32, "end": 9.44, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [316.0, 1298.0], "width": 118, "height": 56}, {"index": 36, "text": "BOIRE", "start": 9.44, "end": 9.72, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [516.0, 1298.0], "width": 244, "height": 56}, {"index": 37, "text": "UNE", "start": 9.72, "end": 9.84, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [740.0, 1298.0], "width": 166, "height": 56}, {"index": 38, "text": "BI\u00c8RE", "start": 9.8, "end": 9.98, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [390.5, 1402.0], "width": 234, "height": 70}, {"index": 39, "text": "PLEINE", "start": 9.98, "end": 10.26, "chunkStart": 9.32, "chunkEnd": 10.26, "center": [666.5, 1402.0], "width": 280, "height": 56}]}, {"index": 9, "start": 10.26, "end": 10.68, "emoji": "\u2728", "emojiCenter": [540.0, 902.4], "box": {"center": [540.0, 1352.0], "size": [172, 280], "roundness": 38}, "words": [{"index": 40, "text": "?", "start": 10.26, "end": 10.66, "chunkStart": 10.26, "chunkEnd": 10.68, "center": [540.0, 1298.0], "width": 44, "height": 56}]}]};
+
+    function importFootage(path) {
+        var file = File(path);
+        if (!file.exists) {
+            throw new Error("Missing footage: " + path);
+        }
+        var options = new ImportOptions(file);
+        return app.project.importFile(options);
+    }
+
+    function setTextStyle(layer, size, color, strokeWidth, fontName) {
+        var textProp = layer.property("Source Text");
+        var doc = textProp.value;
+        doc.fontSize = size;
+        doc.applyFill = true;
+        doc.fillColor = color;
+        doc.applyStroke = true;
+        doc.strokeColor = [0, 0, 0];
+        doc.strokeWidth = strokeWidth;
+        doc.justification = ParagraphJustification.CENTER_JUSTIFY;
+        try { doc.font = fontName; } catch (err) {}
+        textProp.setValue(doc);
+    }
+
+    function addText(comp, name, value, size, color, position, inPoint, outPoint, fontName, strokeWidth) {
+        var layer = comp.layers.addText(value);
+        layer.name = name;
+        layer.inPoint = inPoint;
+        layer.outPoint = outPoint;
+        setTextStyle(layer, size, color, strokeWidth, fontName);
+        layer.property("Transform").property("Anchor Point").expression =
+            "var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];";
+        layer.property("Transform").property("Position").setValue(position);
+        return layer;
+    }
+
+    function addRoundedBox(comp, name, center, size, roundness, inPoint, outPoint, color, opacity) {
+        var layer = comp.layers.addShape();
+        layer.name = name;
+        layer.inPoint = inPoint;
+        layer.outPoint = outPoint;
+        var root = layer.property("ADBE Root Vectors Group");
+        var group = root.addProperty("ADBE Vector Group");
+        var vectors = group.property("ADBE Vectors Group");
+        var rect = vectors.addProperty("ADBE Vector Shape - Rect");
+        rect.property("ADBE Vector Rect Size").setValue(size);
+        rect.property("ADBE Vector Rect Roundness").setValue(roundness);
+        var fill = vectors.addProperty("ADBE Vector Graphic - Fill");
+        fill.property("ADBE Vector Fill Color").setValue(color);
+        fill.property("ADBE Vector Fill Opacity").setValue(opacity);
+        var stroke = vectors.addProperty("ADBE Vector Graphic - Stroke");
+        stroke.property("ADBE Vector Stroke Color").setValue([1, 1, 1]);
+        stroke.property("ADBE Vector Stroke Opacity").setValue(18);
+        stroke.property("ADBE Vector Stroke Width").setValue(2);
+        layer.property("Transform").property("Position").setValue(center);
+        return layer;
+    }
+
+    function parentPreserve(layer, parentLayer) {
+        try {
+            layer.setParentWithJump(parentLayer);
+        } catch (err) {
+            layer.parent = parentLayer;
+        }
+    }
+
+    function animateEmojiLayer(layer, startTime, endTime, center, seed) {
+        var duration = Math.max(0.25, endTime - startTime);
+        var transform = layer.property("Transform");
+        var pos = transform.property("Position");
+        var scale = transform.property("Scale");
+        var rotation = transform.property("Rotation");
+        pos.setValueAtTime(startTime, [center[0], center[1] + 70]);
+        pos.setValueAtTime(startTime + Math.min(0.15, duration * 0.25), [center[0], center[1] - 22]);
+        pos.setValueAtTime(startTime + Math.min(0.32, duration * 0.45), center);
+        pos.setValueAtTime(endTime, [center[0], center[1]]);
+        scale.setValueAtTime(startTime, [0, 0]);
+        scale.setValueAtTime(startTime + Math.min(0.14, duration * 0.22), [126, 126]);
+        scale.setValueAtTime(startTime + Math.min(0.30, duration * 0.42), [100, 100]);
+        scale.setValueAtTime(endTime, [104, 104]);
+        rotation.setValueAtTime(startTime, -12 + seed);
+        rotation.setValueAtTime(startTime + duration * 0.35, 10 - seed);
+        rotation.setValueAtTime(startTime + duration * 0.70, -7 + seed);
+        rotation.setValueAtTime(endTime, 0);
+    }
+
+    app.beginUndoGroup("Build editable reel subtitles");
+    if (!app.project) {
+        app.newProject();
+    }
+
+    var footage = importFootage(data.baseVideoPath);
+    var comp = app.project.items.addComp("Editable Reel Subtitles", data.width, data.height, 1, data.duration, data.fps);
+    var video = comp.layers.add(footage);
+    video.name = "BASE VIDEO";
+    video.inPoint = 0;
+    video.outPoint = data.duration;
+    video.property("Transform").property("Position").setValue([data.width / 2, data.height / 2]);
+    video.moveToEnd();
+
+    for (var c = 0; c < data.chunks.length; c++) {
+        var chunk = data.chunks[c];
+        var label = ("0" + (c + 1)).slice(-2);
+        var captionCtrl = comp.layers.addNull();
+        captionCtrl.name = "Caption " + label + " CONTROL - move this block";
+        captionCtrl.inPoint = chunk.start;
+        captionCtrl.outPoint = chunk.end;
+        captionCtrl.property("Transform").property("Position").setValue(chunk.box.center);
+
+        var box = addRoundedBox(
+            comp,
+            "Caption " + label + " background",
+            chunk.box.center,
+            chunk.box.size,
+            chunk.box.roundness,
+            chunk.start,
+            chunk.end,
+            [0, 0, 0],
+            60
+        );
+        parentPreserve(box, captionCtrl);
+
+        for (var w = 0; w < chunk.words.length; w++) {
+            var word = chunk.words[w];
+            var wordLabel = ("0" + (w + 1)).slice(-2);
+            var baseWord = addText(
+                comp,
+                "Caption " + label + " word " + wordLabel + " white - " + word.text,
+                word.text,
+                data.textFontSize,
+                [1, 1, 1],
+                word.center,
+                chunk.start,
+                chunk.end,
+                data.fontName,
+                8
+            );
+            parentPreserve(baseWord, captionCtrl);
+
+            var highlight = addText(
+                comp,
+                "Caption " + label + " word " + wordLabel + " HIGHLIGHT - " + word.text,
+                word.text,
+                data.textFontSize,
+                [1, 0.86, 0.05],
+                word.center,
+                word.start,
+                word.end,
+                data.fontName,
+                8
+            );
+            parentPreserve(highlight, captionCtrl);
+        }
+
+        var emojiCtrl = comp.layers.addNull();
+        emojiCtrl.name = "Emoji " + label + " CONTROL - move this sticker";
+        emojiCtrl.inPoint = chunk.start;
+        emojiCtrl.outPoint = chunk.end;
+        emojiCtrl.property("Transform").property("Position").setValue(chunk.emojiCenter);
+
+        var sticker = addRoundedBox(
+            comp,
+            "Emoji " + label + " white sticker",
+            chunk.emojiCenter,
+            [250, 250],
+            80,
+            chunk.start,
+            chunk.end,
+            [1, 1, 1],
+            92
+        );
+        animateEmojiLayer(sticker, chunk.start, chunk.end, chunk.emojiCenter, c % 5);
+        parentPreserve(sticker, emojiCtrl);
+
+        var emoji = addText(
+            comp,
+            "Emoji " + label + " " + chunk.emoji,
+            chunk.emoji,
+            data.emojiFontSize,
+            [1, 1, 1],
+            chunk.emojiCenter,
+            chunk.start,
+            chunk.end,
+            data.emojiFontName,
+            0
+        );
+        animateEmojiLayer(emoji, chunk.start, chunk.end, chunk.emojiCenter, c % 5);
+        parentPreserve(emoji, emojiCtrl);
+    }
+
+    comp.openInViewer();
+    app.project.save(File(data.projectPath));
+    app.endUndoGroup();
+    alert("Editable After Effects project saved:\n" + data.projectPath);
+}());
