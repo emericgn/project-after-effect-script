@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import argparse
 import json
 import math
 import shutil
@@ -9,11 +10,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).with_name(".deps")))
 
 from faster_whisper import WhisperModel
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 
 ROOT = Path(__file__).resolve().parent
-INPUT = ROOT / "video input.TS.mp4"
+DEFAULT_INPUT_NAME = "video input.TS.mp4"
+INPUT = ROOT / DEFAULT_INPUT_NAME
 AUDIO = Path("/private/tmp/reel_audio.wav")
 TRANSCRIPT = ROOT / "transcript.json"
 ASS = ROOT / "dynamic_subtitles.ass"
@@ -29,9 +31,98 @@ LANGUAGE = "fr"
 FPS = 30000 / 1001
 WIDTH = 1080
 HEIGHT = 1920
-TEXT_FONT_PATH = "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf"
+TEXT_FONT_PATH = "/System/Library/Fonts/Supplemental/Arial Black.ttf"
 EMOJI_FONT_PATH = "/System/Library/Fonts/Apple Color Emoji.ttc"
-EMOJI_CENTER = (WIDTH / 2, HEIGHT * 0.47)
+EMOJI_CENTER = (WIDTH / 2, HEIGHT * 0.43)
+CAPTION_BASELINE_Y = 1268
+CAPTION_FONT_SIZE = 45
+CAPTION_LINE_HEIGHT = 58
+PINK = (255, 151, 166, 255)
+LIME = (208, 255, 48, 255)
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Cree une video verticale sous-titree a partir d'un fichier video."
+    )
+    parser.add_argument(
+        "video",
+        nargs="?",
+        default=DEFAULT_INPUT_NAME,
+        help=f"Nom ou chemin de la video a sous-titrer. Par defaut: {DEFAULT_INPUT_NAME}",
+    )
+    parser.add_argument(
+        "--force-transcript",
+        action="store_true",
+        help="Force une nouvelle transcription, meme si un fichier de transcript existe deja.",
+    )
+    return parser.parse_args()
+
+
+def safe_filename_stem(path):
+    safe = "".join(char if char.isalnum() or char in "._-" else "_" for char in path.stem)
+    return safe.strip("._") or "video"
+
+
+def resolve_input_path(video_arg):
+    path = Path(video_arg).expanduser()
+    if not path.is_absolute():
+        path = ROOT / path
+    return path.resolve()
+
+
+def configure_paths(video_arg):
+    global INPUT, AUDIO, TRANSCRIPT, ASS, FILTER_ASS, FRAME_DIR
+    global OUTPUT, BASE_OUTPUT, AE_DATA, AE_SCRIPT, AE_PROJECT
+
+    INPUT = resolve_input_path(video_arg)
+    if not INPUT.exists():
+        raise SystemExit(f"Video introuvable: {INPUT}")
+    if not INPUT.is_file():
+        raise SystemExit(f"Ce chemin n'est pas une video: {INPUT}")
+
+    is_default_input = INPUT == (ROOT / DEFAULT_INPUT_NAME).resolve()
+    stem = INPUT.stem
+    safe_stem = safe_filename_stem(INPUT)
+
+    AUDIO = Path("/private/tmp") / f"{safe_stem}.reel_audio.wav"
+    FILTER_ASS = Path("/private/tmp") / f"{safe_stem}.dynamic_subtitles.ass"
+    FRAME_DIR = Path("/private/tmp") / f"{safe_stem}.reel_caption_frames"
+
+    if is_default_input:
+        TRANSCRIPT = ROOT / "transcript.json"
+        ASS = ROOT / "dynamic_subtitles.ass"
+        OUTPUT = ROOT / "video input.TS.subtitled.mp4"
+        BASE_OUTPUT = ROOT / "video input.TS.reel_base.mp4"
+        AE_DATA = ROOT / "after_effects_caption_data.json"
+        AE_SCRIPT = ROOT / "reel_subtitles_after_effects.jsx"
+        AE_PROJECT = ROOT / "video input.TS.editable_subtitles.aep"
+        return
+
+    TRANSCRIPT = ROOT / f"{stem}.transcript.json"
+    ASS = ROOT / f"{stem}.dynamic_subtitles.ass"
+    OUTPUT = ROOT / f"{stem}.subtitled.mp4"
+    BASE_OUTPUT = ROOT / f"{stem}.reel_base.mp4"
+    AE_DATA = ROOT / f"{stem}.after_effects_caption_data.json"
+    AE_SCRIPT = ROOT / f"{stem}.reel_subtitles_after_effects.jsx"
+    AE_PROJECT = ROOT / f"{stem}.editable_subtitles.aep"
+
+
+def source_signature():
+    stat = INPUT.stat()
+    return {
+        "path": str(INPUT),
+        "size": stat.st_size,
+        "mtime": int(stat.st_mtime),
+    }
+
+
+def transcript_is_for_current_video(payload):
+    return (
+        payload.get("model") == MODEL_NAME
+        and payload.get("language") == LANGUAGE
+        and payload.get("source") == source_signature()
+    )
 
 
 def sh(args):
@@ -224,7 +315,7 @@ def measure_line_width(draw, line, font):
     return sum(text_width(draw, text, font) for text, _ in line) + space_width * max(0, len(line) - 1)
 
 
-def layout_two_lines(draw, words, chunk, active_index, font, max_width=880):
+def layout_two_lines(draw, words, chunk, active_index, font, max_width=920):
     tokens = [
         (words[i]["word"].upper(), i == active_index)
         for i in range(chunk["start_index"], chunk["end_index"])
@@ -247,32 +338,51 @@ def layout_two_lines(draw, words, chunk, active_index, font, max_width=880):
     return [tokens[:best_split], tokens[best_split:]]
 
 
+def make_outlined_emoji(emoji, emoji_font):
+    canvas_size = 260
+    emoji_layer = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
+    emoji_draw = ImageDraw.Draw(emoji_layer)
+    box = emoji_draw.textbbox((0, 0), emoji, font=emoji_font, embedded_color=True)
+    emoji_x = (canvas_size - (box[2] - box[0])) / 2 - box[0]
+    emoji_y = (canvas_size - (box[3] - box[1])) / 2 - box[1]
+    emoji_draw.text((emoji_x, emoji_y), emoji, font=emoji_font, embedded_color=True)
+
+    alpha = emoji_layer.getchannel("A")
+    outline_alpha = alpha
+    for _ in range(8):
+        outline_alpha = outline_alpha.filter(ImageFilter.MaxFilter(5))
+
+    shadow_alpha = alpha
+    for _ in range(8):
+        shadow_alpha = shadow_alpha.filter(ImageFilter.MaxFilter(5))
+    shadow_alpha = shadow_alpha.filter(ImageFilter.GaussianBlur(5))
+
+    sticker = Image.new("RGBA", (canvas_size + 42, canvas_size + 42), (0, 0, 0, 0))
+    shadow = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 96))
+    shadow.putalpha(shadow_alpha)
+    outline = Image.new("RGBA", (canvas_size, canvas_size), LIME)
+    outline.putalpha(outline_alpha)
+    sticker.alpha_composite(shadow, (29, 31))
+    sticker.alpha_composite(outline, (21, 21))
+    sticker.alpha_composite(emoji_layer, (21, 21))
+    return sticker
+
+
 def render_center_emoji(image, chunk, t, emoji_font):
     emoji = chunk.get("emoji", "✨")
     local = max(0.0, t - chunk["start"])
     phase = local / max(0.25, chunk["end"] - chunk["start"])
     pop = min(1.0, local / 0.18)
-    bounce = math.sin(min(1.0, pop) * math.pi)
     wobble = math.sin(phase * math.pi * 5.0)
-    scale = 0.78 + 0.22 * pop + 0.06 * wobble
-    angle = 9.0 * math.sin(phase * math.pi * 4.0)
+    scale = 0.75 + 0.30 * pop + 0.05 * wobble
+    angle = 7.0 * math.sin(phase * math.pi * 4.0)
     center_x, center_y = EMOJI_CENTER
-    center_y += 22 * math.sin(phase * math.pi * 3.0)
+    center_x += 35 * math.sin(phase * math.pi * 2.0)
+    center_y += 20 * math.sin(phase * math.pi * 3.0)
 
-    sticker_size = 330
-    sticker = Image.new("RGBA", (sticker_size, sticker_size), (0, 0, 0, 0))
-    sticker_draw = ImageDraw.Draw(sticker)
-    sticker_draw.ellipse((54, 70, 286, 302), fill=(0, 0, 0, 72))
-    sticker_draw.rounded_rectangle((45, 34, 285, 274), radius=78, fill=(255, 255, 255, 238))
-    sticker_draw.rounded_rectangle((54, 43, 276, 265), radius=70, outline=(255, 219, 28, 190), width=7)
-
-    box = sticker_draw.textbbox((0, 0), emoji, font=emoji_font, embedded_color=True)
-    emoji_x = (sticker_size - (box[2] - box[0])) / 2 - box[0]
-    emoji_y = (sticker_size - (box[3] - box[1])) / 2 - box[1] - 4
-    sticker_draw.text((emoji_x, emoji_y), emoji, font=emoji_font, embedded_color=True)
-
+    sticker = make_outlined_emoji(emoji, emoji_font)
     scaled = sticker.resize(
-        (max(1, int(sticker_size * scale)), max(1, int(sticker_size * scale))),
+        (max(1, int(sticker.width * scale)), max(1, int(sticker.height * scale))),
         Image.Resampling.LANCZOS,
     )
     rotated = scaled.rotate(angle, expand=True, resample=Image.Resampling.BICUBIC)
@@ -290,43 +400,48 @@ def render_caption_frame(words, chunk, active_index, t, font, emoji_font):
     draw = ImageDraw.Draw(image)
     lines = layout_two_lines(draw, words, chunk, active_index, font)
     space_width = text_width(draw, " ", font)
-    line_height = 104
+    line_height = CAPTION_LINE_HEIGHT
     line_widths = [measure_line_width(draw, line, font) if line else 0 for line in lines]
-
-    block_width = min(980, max(line_widths) + 128)
-    block_height = 2 * line_height + 72
-    box_x0 = (WIDTH - block_width) / 2
-    box_y0 = 1212
-    box_x1 = box_x0 + block_width
-    box_y1 = box_y0 + block_height
-    draw.rounded_rectangle(
-        (box_x0, box_y0, box_x1, box_y1),
-        radius=38,
-        fill=(0, 0, 0, 152),
-    )
-    draw.rounded_rectangle(
-        (box_x0 + 5, box_y0 + 5, box_x1 - 5, box_y1 - 5),
-        radius=33,
-        outline=(255, 255, 255, 34),
-        width=2,
-    )
 
     render_center_emoji(image, chunk, t, emoji_font)
 
-    y = box_y0 + 34
+    visible_lines = [line for line in lines if line]
+    y = CAPTION_BASELINE_Y - ((len(visible_lines) - 1) * line_height / 2)
     for line, measured_width in zip(lines, line_widths):
+        if not line:
+            continue
         x = (WIDTH - measured_width) / 2
         for text, active in line:
-            fill = (255, 219, 28, 255) if active else (255, 255, 255, 255)
+            word_width = text_width(draw, text, font)
+            if active:
+                pill_pad_x = 13
+                pill_pad_y = 5
+                draw.rounded_rectangle(
+                    (
+                        x - pill_pad_x,
+                        y - pill_pad_y,
+                        x + word_width + pill_pad_x,
+                        y + text_height(draw, text, font) + pill_pad_y,
+                    ),
+                    radius=8,
+                    fill=PINK,
+                )
+            draw.text(
+                (x + 2, y + 3),
+                text,
+                font=font,
+                fill=(0, 0, 0, 86),
+                stroke_width=0,
+            )
             draw.text(
                 (x, y),
                 text,
                 font=font,
-                fill=fill,
-                stroke_width=8,
-                stroke_fill=(0, 0, 0, 255),
+                fill=(255, 255, 255, 255),
+                stroke_width=2,
+                stroke_fill=(255, 255, 255, 130),
             )
-            x += text_width(draw, text, font) + space_width
+            x += word_width + space_width
         y += line_height
     return image
 
@@ -337,8 +452,8 @@ def render_caption_frames(words, duration):
     FRAME_DIR.mkdir(parents=True, exist_ok=True)
 
     chunks = build_caption_chunks(words, duration)
-    font = ImageFont.truetype(TEXT_FONT_PATH, 76)
-    emoji_font = ImageFont.truetype(EMOJI_FONT_PATH, 96)
+    font = ImageFont.truetype(TEXT_FONT_PATH, CAPTION_FONT_SIZE)
+    emoji_font = ImageFont.truetype(EMOJI_FONT_PATH, 160)
     total_frames = int(math.ceil(duration * FPS))
     for frame_index in range(total_frames):
         t = frame_index / FPS
@@ -384,17 +499,15 @@ def render_base_video():
 def layout_chunk_for_export(draw, words, chunk, font):
     lines = layout_two_lines(draw, words, chunk, None, font)
     space_width = text_width(draw, " ", font)
-    line_height = 104
+    line_height = CAPTION_LINE_HEIGHT
     line_widths = [measure_line_width(draw, line, font) if line else 0 for line in lines]
-    block_width = min(980, max(line_widths) + 128)
-    block_height = 2 * line_height + 72
-    box_x0 = (WIDTH - block_width) / 2
-    box_y0 = 1212
+    visible_lines = [line for line in lines if line]
+    y0 = CAPTION_BASELINE_Y - ((len(visible_lines) - 1) * line_height / 2)
 
     exported_lines = []
     for line_number, (line, measured_width) in enumerate(zip(lines, line_widths)):
         x = (WIDTH - measured_width) / 2
-        y = box_y0 + 34 + line_number * line_height
+        y = y0 + line_number * line_height
         exported_words = []
         for text, _ in line:
             word_width = text_width(draw, text, font)
@@ -413,16 +526,16 @@ def layout_chunk_for_export(draw, words, chunk, font):
 
     return {
         "box": {
-            "center": [WIDTH / 2, box_y0 + block_height / 2],
-            "size": [block_width, block_height],
-            "roundness": 38,
+            "center": [WIDTH / 2, CAPTION_BASELINE_Y + 20],
+            "size": [max(line_widths) if line_widths else 0, len(visible_lines) * line_height],
+            "roundness": 0,
         },
         "lines": exported_lines,
     }
 
 
 def build_export_data(words, chunks, duration):
-    font = ImageFont.truetype(TEXT_FONT_PATH, 76)
+    font = ImageFont.truetype(TEXT_FONT_PATH, CAPTION_FONT_SIZE)
     image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     export_chunks = []
@@ -467,10 +580,12 @@ def build_export_data(words, chunks, duration):
         "sourceVideoPath": str(INPUT),
         "renderedVideoPath": str(OUTPUT),
         "projectPath": str(AE_PROJECT),
-        "fontName": "ArialRoundedMTBold",
+        "fontName": "Arial-Black",
+        "highlightColor": [1, 0.592, 0.651],
+        "stickerOutlineColor": [0.816, 1, 0.188],
         "emojiFontName": "AppleColorEmoji",
-        "textFontSize": 76,
-        "emojiFontSize": 170,
+        "textFontSize": CAPTION_FONT_SIZE,
+        "emojiFontSize": 155,
         "chunks": export_chunks,
     }
 
@@ -500,7 +615,7 @@ def write_after_effects_script(data):
         doc.fontSize = size;
         doc.applyFill = true;
         doc.fillColor = color;
-        doc.applyStroke = true;
+        doc.applyStroke = strokeWidth > 0;
         doc.strokeColor = [0, 0, 0];
         doc.strokeWidth = strokeWidth;
         doc.justification = ParagraphJustification.CENTER_JUSTIFY;
@@ -540,6 +655,12 @@ def write_after_effects_script(data):
         stroke.property("ADBE Vector Stroke Width").setValue(2);
         layer.property("Transform").property("Position").setValue(center);
         return layer;
+    }}
+
+    function addShadowText(comp, name, value, size, position, inPoint, outPoint, fontName) {{
+        var shadow = addText(comp, name + " shadow", value, size, [0, 0, 0], [position[0] + 2, position[1] + 3], inPoint, outPoint, fontName, 0);
+        shadow.property("Transform").property("Opacity").setValue(35);
+        return shadow;
     }}
 
     function parentPreserve(layer, parentLayer) {{
@@ -593,22 +714,21 @@ def write_after_effects_script(data):
         captionCtrl.outPoint = chunk.end;
         captionCtrl.property("Transform").property("Position").setValue(chunk.box.center);
 
-        var box = addRoundedBox(
-            comp,
-            "Caption " + label + " background",
-            chunk.box.center,
-            chunk.box.size,
-            chunk.box.roundness,
-            chunk.start,
-            chunk.end,
-            [0, 0, 0],
-            60
-        );
-        parentPreserve(box, captionCtrl);
-
         for (var w = 0; w < chunk.words.length; w++) {{
             var word = chunk.words[w];
             var wordLabel = ("0" + (w + 1)).slice(-2);
+            var shadow = addShadowText(
+                comp,
+                "Caption " + label + " word " + wordLabel + " - " + word.text,
+                word.text,
+                data.textFontSize,
+                word.center,
+                chunk.start,
+                chunk.end,
+                data.fontName
+            );
+            parentPreserve(shadow, captionCtrl);
+
             var baseWord = addText(
                 comp,
                 "Caption " + label + " word " + wordLabel + " white - " + word.text,
@@ -619,21 +739,34 @@ def write_after_effects_script(data):
                 chunk.start,
                 chunk.end,
                 data.fontName,
-                8
+                1
             );
             parentPreserve(baseWord, captionCtrl);
+
+            var pill = addRoundedBox(
+                comp,
+                "Caption " + label + " word " + wordLabel + " pink pill - " + word.text,
+                word.center,
+                [word.width + 26, word.height + 12],
+                8,
+                word.start,
+                word.end,
+                data.highlightColor,
+                100
+            );
+            parentPreserve(pill, captionCtrl);
 
             var highlight = addText(
                 comp,
                 "Caption " + label + " word " + wordLabel + " HIGHLIGHT - " + word.text,
                 word.text,
                 data.textFontSize,
-                [1, 0.86, 0.05],
+                [1, 1, 1],
                 word.center,
                 word.start,
                 word.end,
                 data.fontName,
-                8
+                1
             );
             parentPreserve(highlight, captionCtrl);
         }}
@@ -644,19 +777,20 @@ def write_after_effects_script(data):
         emojiCtrl.outPoint = chunk.end;
         emojiCtrl.property("Transform").property("Position").setValue(chunk.emojiCenter);
 
-        var sticker = addRoundedBox(
+        var emojiOutline = addText(
             comp,
-            "Emoji " + label + " white sticker",
+            "Emoji " + label + " lime outline " + chunk.emoji,
+            chunk.emoji,
+            data.emojiFontSize,
+            data.stickerOutlineColor,
             chunk.emojiCenter,
-            [250, 250],
-            80,
             chunk.start,
             chunk.end,
-            [1, 1, 1],
-            92
+            data.emojiFontName,
+            20
         );
-        animateEmojiLayer(sticker, chunk.start, chunk.end, chunk.emojiCenter, c % 5);
-        parentPreserve(sticker, emojiCtrl);
+        animateEmojiLayer(emojiOutline, chunk.start, chunk.end, chunk.emojiCenter, c % 5);
+        parentPreserve(emojiOutline, emojiCtrl);
 
         var emoji = addText(
             comp,
@@ -683,10 +817,10 @@ def write_after_effects_script(data):
     AE_SCRIPT.write_text(script, encoding="utf-8")
 
 
-def transcribe():
-    if TRANSCRIPT.exists():
+def transcribe(force_transcript=False):
+    if TRANSCRIPT.exists() and not force_transcript:
         existing = json.loads(TRANSCRIPT.read_text(encoding="utf-8"))
-        if existing.get("model") == MODEL_NAME and existing.get("language") == LANGUAGE:
+        if transcript_is_for_current_video(existing):
             return existing
 
     if not AUDIO.exists():
@@ -734,6 +868,7 @@ def transcribe():
         "model": MODEL_NAME,
         "language": info.language,
         "language_probability": info.language_probability,
+        "source": source_signature(),
         "duration": info.duration,
         "text": " ".join(text_parts),
         "words": words,
@@ -743,7 +878,10 @@ def transcribe():
 
 
 def main():
-    payload = transcribe()
+    args = parse_args()
+    configure_paths(args.video)
+
+    payload = transcribe(force_transcript=args.force_transcript)
     words = normalize_words(payload["words"])
     if not words:
         raise SystemExit("No words were transcribed.")
@@ -794,7 +932,20 @@ def main():
         str(OUTPUT),
     ])
 
-    print(json.dumps({"output": str(OUTPUT), "transcript": payload["text"]}, indent=2, ensure_ascii=False))
+    print(
+        json.dumps(
+            {
+                "input": str(INPUT),
+                "output": str(OUTPUT),
+                "base_video": str(BASE_OUTPUT),
+                "after_effects_script": str(AE_SCRIPT),
+                "transcript_file": str(TRANSCRIPT),
+                "transcript": payload["text"],
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
 
 
 if __name__ == "__main__":
