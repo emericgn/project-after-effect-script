@@ -1,12 +1,68 @@
-# Sous-titres pour Reel
+# 🎬 Generateur de sous-titres pour Reels
 
-Ce dossier sert a transformer une video en video verticale style Instagram/TikTok, avec sous-titres animes et emojis.
+Ce projet transforme automatiquement une video en format vertical style Instagram/TikTok, avec :
 
-Tu peux choisir quelle video utiliser en tapant son nom dans le Terminal.
+- des sous-titres animes,
+- le mot prononce mis en avant,
+- des emojis,
+- et un projet After Effects modifiable.
 
-## 1. Mettre la video dans ce dossier
+Pas besoin d'etre developpeur : suis simplement les etapes ci-dessous.
 
-Place ta video dans ce dossier, au meme endroit que :
+---
+
+## ✅ Ce que tu vas obtenir
+
+Pour une video appelee :
+
+```text
+ma_video.mp4
+```
+
+Le script cree automatiquement :
+
+```text
+ma_video.subtitled.mp4
+```
+
+C'est la video finale, prete a publier.
+
+Il cree aussi des fichiers pour After Effects si tu veux modifier les sous-titres manuellement.
+
+---
+
+## 🧰 Avant de commencer
+
+Tu dois avoir sur ton ordinateur :
+
+1. **Python 3.12**
+2. **FFmpeg**
+3. Le dossier du projet telecharge depuis GitHub
+
+Si le projet a deja ete prepare sur ton ordinateur, tu peux directement passer a l'etape suivante.
+
+---
+
+## 📥 Etape 1 - Telecharger le projet depuis GitHub
+
+Sur la page GitHub du projet :
+
+1. Clique sur le bouton vert **Code**.
+2. Clique sur **Download ZIP**.
+3. Dezippe le fichier.
+4. Ouvre le dossier obtenu.
+
+Tu dois voir un fichier appele :
+
+```text
+make_reel_subtitles.py
+```
+
+---
+
+## 🎥 Etape 2 - Ajouter ta video
+
+Mets ta video dans le meme dossier que :
 
 ```text
 make_reel_subtitles.py
@@ -18,75 +74,107 @@ Exemple :
 ma_video.mp4
 ```
 
-## 2. Lancer le script avec le nom de la video
+Important : si le nom de ta video contient des espaces, ce n'est pas grave.
 
-Dans le Terminal, lance :
+Exemple :
+
+```text
+ma video de test.mp4
+```
+
+---
+
+## 💻 Etape 3 - Ouvrir le Terminal dans le dossier
+
+Sur Mac :
+
+1. Ouvre le dossier du projet dans Finder.
+2. Fais un clic droit dans le dossier.
+3. Clique sur **Nouveau terminal au dossier**.
+
+Si tu ne vois pas cette option, ouvre Terminal puis glisse le dossier dans la fenetre du Terminal.
+
+---
+
+## ▶️ Etape 4 - Lancer le script
+
+Dans le Terminal, tape cette commande en remplacant `ma_video.mp4` par le nom de ta video :
 
 ```bash
 python3.12 make_reel_subtitles.py "ma_video.mp4"
 ```
 
-Si le nom contient des espaces, garde bien les guillemets :
+Exemple avec un nom contenant des espaces :
 
 ```bash
 python3.12 make_reel_subtitles.py "ma video de test.mp4"
 ```
 
-## 3. Recuperer la video finale
+Appuie sur **Entree**.
 
-Si tu lances :
+Le script peut prendre un peu de temps. Attends qu'il soit termine.
 
-```bash
-python3.12 make_reel_subtitles.py "ma_video.mp4"
+---
+
+## 📤 Etape 5 - Recuperer la video finale
+
+Quand le script est fini, cherche le fichier qui se termine par :
+
+```text
+.subtitled.mp4
 ```
 
-Le script cree :
+Exemple :
 
 ```text
 ma_video.subtitled.mp4
 ```
 
-C'est la video finale avec les sous-titres et les emojis.
+C'est la video finale avec les sous-titres et les emojis. Tu peux la publier directement.
 
-## Utiliser la video par defaut
+---
 
-Si tu ne tapes aucun nom, le script utilise automatiquement :
+## ✨ Exemple complet
+
+Si ta video s'appelle :
 
 ```text
-video input.TS.mp4
+interview.mp4
 ```
 
-Commande :
+Tu lances :
 
 ```bash
-python3.12 make_reel_subtitles.py
+python3.12 make_reel_subtitles.py "interview.mp4"
 ```
 
-La video finale sera :
+Le resultat sera :
 
 ```text
-video input.TS.subtitled.mp4
+interview.subtitled.mp4
 ```
 
-## Refaire la transcription
+---
 
-Si tu veux forcer le script a reecouter la video et refaire les sous-titres :
+## 🔁 Refaire les sous-titres
+
+Si tu veux forcer le script a reecouter la video et refaire la transcription :
 
 ```bash
 python3.12 make_reel_subtitles.py "ma_video.mp4" --force-transcript
 ```
 
-Tu peux aussi supprimer le fichier de transcription correspondant.
+Utilise cette option si :
 
-Exemple :
+- tu as change la video,
+- les sous-titres sont mauvais,
+- tu veux repartir de zero.
 
-```text
-ma_video.transcript.json
-```
+---
 
-Puis relancer le script.
+## 🎛️ Modifier dans After Effects
 
-## Fichiers crees pour une video
+Le script cree aussi un fichier pour After Effects.
 
 Pour une video appelee :
 
@@ -94,67 +182,95 @@ Pour une video appelee :
 ma_video.mp4
 ```
 
-Le script cree ces fichiers :
-
-- `ma_video.subtitled.mp4`  
-  La video finale avec sous-titres.
-
-- `ma_video.reel_base.mp4`  
-  La video verticale propre, sans sous-titres.
-
-- `ma_video.reel_subtitles_after_effects.jsx`  
-  Le fichier a ouvrir dans After Effects pour creer un projet modifiable.
-
-- `ma_video.after_effects_caption_data.json`  
-  Les donnees de timing et de placement.
-
-- `ma_video.transcript.json`  
-  La transcription de la video.
-
-## Creer le projet After Effects modifiable
-
-1. Ouvre After Effects.
-2. Va dans `File > Scripts > Run Script File...`
-3. Selectionne le fichier JSX cree par le script.
-
-Exemple :
+Le fichier After Effects sera :
 
 ```text
 ma_video.reel_subtitles_after_effects.jsx
 ```
 
-After Effects va creer un projet avec des calques modifiables.
+Pour l'utiliser :
 
-## Modifier dans After Effects
+1. Ouvre **After Effects**.
+2. Va dans **File > Scripts > Run Script File...**
+3. Selectionne le fichier `.jsx`.
+4. After Effects cree un projet modifiable.
 
-Dans le projet After Effects :
+Dans After Effects, tu peux :
 
-- Pour deplacer un bloc de sous-titre complet, utilise les calques `Caption XX CONTROL - move this block`.
-- Pour deplacer un emoji, utilise les calques `Emoji XX CONTROL - move this sticker`.
-- Pour modifier un mot, selectionne son calque texte.
-- Les mots mis en avant sont des calques separes avec leur propre timing.
-- La video propre s'appelle `BASE VIDEO`.
+- deplacer les blocs de texte,
+- modifier chaque mot,
+- changer les emojis,
+- deplacer les emojis,
+- ajuster le timing.
 
-## Si After Effects ne trouve pas la video
+Les calques importants :
 
-Garde tous les fichiers crees dans le meme dossier que la video.
+- `Caption XX CONTROL - move this block` : deplace un bloc de sous-titres.
+- `Emoji XX CONTROL - move this sticker` : deplace un emoji.
+- `BASE VIDEO` : la video propre.
 
-Puis relance le fichier JSX depuis After Effects.
+---
 
-## Aide rapide
+## 📁 Les fichiers crees
 
-Pour afficher l'aide du script :
+Pour une video appelee :
+
+```text
+ma_video.mp4
+```
+
+Le script peut creer :
+
+- `ma_video.subtitled.mp4` : video finale.
+- `ma_video.reel_base.mp4` : video verticale sans sous-titres.
+- `ma_video.transcript.json` : texte detecte automatiquement.
+- `ma_video.reel_subtitles_after_effects.jsx` : script After Effects.
+- `ma_video.after_effects_caption_data.json` : donnees pour After Effects.
+
+Le fichier le plus important est :
+
+```text
+ma_video.subtitled.mp4
+```
+
+---
+
+## ❓ Si ca ne marche pas
+
+### Le Terminal dit que la video est introuvable
+
+Verifie que :
+
+- la video est bien dans le meme dossier que `make_reel_subtitles.py`,
+- le nom est exactement le meme,
+- tu as bien mis les guillemets autour du nom.
+
+Exemple :
+
+```bash
+python3.12 make_reel_subtitles.py "ma video.mp4"
+```
+
+### Je ne sais pas quoi taper
+
+Tu peux afficher l'aide avec :
 
 ```bash
 python3.12 make_reel_subtitles.py --help
 ```
 
-## Ne supprime pas ces fichiers
+### After Effects ne trouve pas la video
 
-Sauf si tu sais exactement pourquoi, garde :
+Garde tous les fichiers generes dans le meme dossier que la video, puis relance le fichier `.jsx`.
 
-- `.deps`
+---
+
+## ⚠️ Ne supprime pas ces fichiers
+
+Garde toujours :
+
 - `make_reel_subtitles.py`
+- `.deps`
 - ta video d'origine
 
-Ils sont necessaires pour regenerer la video.
+Ils sont necessaires pour regenerer une video.
