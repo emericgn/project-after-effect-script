@@ -2,3 +2,29 @@
 /video input.TS.reel_base.mp4
 /video input.TS.subtitled.mp4
 /transcript.json
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# OS, editor, and IDE metadata
+.DS_Store
+.vscode/
+.idea/
+
+# Python/runtime artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv*/
+venv/
+.deps/
+
+# Logs, local outputs, and notebooks
+*.log
+.ipynb_checkpoints/
+artifacts/
+playwright-report/
+test-results/
