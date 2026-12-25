@@ -274,3 +274,10 @@ Garde toujours :
 - ta video d'origine
 
 Ils sont necessaires pour regenerer une video.
+
+---
+
+## 🔄 Maintenance et dependances
+
+Les dependances Python (`faster-whisper`, `pillow`) sont listees dans `requirements.txt`. **Dependabot** est active sur ce depot pour surveiller les alertes de securite et proposer chaque semaine des mises a jour groupees.
+
