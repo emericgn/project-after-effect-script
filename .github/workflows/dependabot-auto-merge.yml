@@ -2,16 +2,21 @@ name: Dependabot Auto-Merge
 
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 9 * * 1'
   workflow_dispatch:
 
 permissions:
   pull-requests: write
   contents: write
 
+concurrency:
+  group: dependabot-auto-merge
+  cancel-in-progress: false
+
 jobs:
   auto-merge:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
     steps:
       - name: Merge conflict-free Dependabot PRs
         env:
